@@ -1,0 +1,7 @@
+[http]
+	sslbackend = schannel
+[alias]
+	st = status -s -uno
+	branchismerged = !git-branchismerged.cmd
+	bim = !git-branchismerged.cmd
+	aliases = config --get-regexp ^alias\\.
