@@ -43,7 +43,8 @@ function Invoke-Git {
     return $output
 }
 
-$GitExecutable = (Get-Command git.exe -CommandType Application -ErrorAction Stop).Source
+$GitExecutable = Get-Command git.exe -CommandType Application -ErrorAction Stop |
+    Select-Object -First 1 -ExpandProperty Source
 $InstallDirectory = [IO.Path]::GetFullPath($InstallDirectory)
 $payload = Join-Path $PSScriptRoot 'payload'
 $helperNames = @('git-branchismerged.cmd', 'git-branchismerged.ps1')
